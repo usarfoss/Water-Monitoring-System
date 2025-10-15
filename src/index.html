@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Water Monitoring System</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Montserrat", sans-serif;
+        background: linear-gradient(135deg, #d4f1f9, #a9def9);
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: #0b3c5d;
+        color: white;
+        padding: 15px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 1px;
+      }
+
+      .navbar a {
+        color: white;
+        text-decoration: none;
+        background: #1c77c3;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .navbar a:hover {
+        background: white;
+        color: #1c77c3;
+        transform: scale(1.05);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 60px auto;
+        text-align: center;
+      }
+
+      h2.title {
+        font-size: 32px;
+        color: #0b3c5d;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      p.description {
+        color: #333;
+        font-size: 16px;
+        max-width: 700px;
+        margin: 0 auto 50px;
+      }
+
+      .tank-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 40px;
+      }
+
+      .tank {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        border: 3px solid #0b3c5d;
+        border-radius: 10px;
+        overflow: hidden;
+        background: white;
+        margin: 0 auto 20px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.4s ease;
+      }
+
+      .tank:hover {
+        transform: translateY(-8px);
+      }
+
+      .water-level {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        overflow: hidden;
+        height: 100%;
+      }
+
+      .water {
+        position: absolute;
+        bottom: 0;
+        width: 200%;
+        left: -50%;
+        background: linear-gradient(to top, #1c77c3, #4fa8ff);
+        border-radius: 40%;
+        animation: wave 8s linear infinite;
+        transform-origin: 50% 0;
+        transition: height 0.5s ease-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 20px;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+
+      @keyframes wave {
+        0% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(2deg);
+        }
+        50% {
+          transform: rotate(0deg);
+        }
+        75% {
+          transform: rotate(-2deg);
+        }
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+
+      .water::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        top: -50%;
+        left: 0;
+        border-radius: 40%;
+        animation: wave2 15s linear infinite;
+      }
+
+      @keyframes wave2 {
+        0% {
+          transform: rotate(360deg);
+        }
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+
+      .tank h3 {
+        margin-top: 10px;
+        font-weight: 700;
+        color: #0b3c5d;
+      }
+
+      /* Zone Section */
+      .zones {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 70px;
+      }
+
+      .zone {
+        flex: 1;
+        padding: 30px;
+        color: white;
+        font-weight: 700;
+        text-align: center;
+        border-radius: 10px;
+        margin: 0 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .danger {
+        background-color: #fe5e21;
+      }
+      .warning {
+        background-color: #ffb30c;
+      }
+      .safe {
+        background-color: #2ed351;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, #d4f1f9, #a9def9);
+        color: black;
+        padding: 40px 20px;
+        margin-top: 80px;
+        text-align: center;
+      }
+
+      footer .footer-links,
+      footer .social-links {
+        margin: 20px 0;
+      }
+
+      footer a {
+        color: black;
+        text-decoration: none;
+        margin: 0 15px;
+        transition: color 0.3s ease;
+      }
+
+      footer a:hover {
+        color: darkblue;
+      }
+
+      .social-links i {
+        font-size: 22px;
+        margin: 0 10px;
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+
+      .social-links i:hover {
+        transform: translateY(-4px);
+        color: #1c77c3;
+      }
+
+      .footer-bottom {
+        margin-top: 25px;
+        font-size: 14px;
+        color: black;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <h1>💧 Water-Monitoring-System</h1>
+      <a href="admin.html">Admin Dashboard</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <h2 class="title">Smart IoT Water Monitoring System</h2>
+      <p class="description">
+        A real-time IoT-based water level tracking system that keeps you updated
+        about tank status — ensuring no overflow or depletion.
+      </p>
+
+      <div class="tank-container">
+        <div class="tank-wrapper">
+          <div class="tank">
+            <div class="water-level">
+              <div class="water tank1">40%</div>
+            </div>
+          </div>
+          <h3>Tank 1</h3>
+        </div>
+        <div class="tank-wrapper">
+          <div class="tank">
+            <div class="water-level">
+              <div class="water tank2">60%</div>
+            </div>
+          </div>
+          <h3>Tank 2</h3>
+        </div>
+        <div class="tank-wrapper">
+          <div class="tank">
+            <div class="water-level">
+              <div class="water tank3">30%</div>
+            </div>
+          </div>
+          <h3>Tank 3</h3>
+        </div>
+        <div class="tank-wrapper">
+          <div class="tank">
+            <div class="water-level">
+              <div class="water tank4">75%</div>
+            </div>
+          </div>
+          <h3>Tank 4</h3>
+        </div>
+      </div>
+
+      <div class="zones">
+        <div class="zone danger">Danger Zone</div>
+        <div class="zone warning">Warning Zone</div>
+        <div class="zone safe">Safe Zone</div>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact Us</a>
+      </div>
+
+      <div class="social-links">
+        <a href="#"><i class="glyphicon glyphicon-globe"></i></a>
+        <a href="#"><i class="glyphicon glyphicon-envelope"></i></a>
+        <a href="#"><i class="glyphicon glyphicon-thumbs-up"></i></a>
+        <a href="#"><i class="glyphicon glyphicon-link"></i></a>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 Water Monitoring System | Designed by Vinit Shahdeo
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="lib/createWaterBall-jquery.js"></script>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.25.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.25.0/firebase-database-compat.js"></script>
+
+    <script>
+      // Firebase config
+      const firebaseConfig = {
+        apiKey: "AIzaSyAEHgl-XBmwKrwyWd4VvxPOen3d3lGJKpQ",
+        authDomain: "fir-12a2d.firebaseapp.com",
+        databaseURL: "https://fir-12a2d-default-rtdb.firebaseio.com",
+        projectId: "fir-12a2d",
+        storageBucket: "fir-12a2d.firebasestorage.app",
+        messagingSenderId: "1079998389205",
+        appId: "1:1079998389205:web:32e7c0b5e36b5ad530bb5c",
+        measurementId: "G-J90CL8TMF0"
+      };
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.database();
+
+      // Create a reference to the tanks in the database
+      const tanksRef = db.ref('tanks');
+      let isInitialLoad = true;
+
+      // Update tank water level
+      function updateTank(tankId, level) {
+        const water = document.querySelector(`.water.${tankId}`);
+        if (water) {
+          // Set the height of the water
+          water.style.height = `${level}%`;
+          water.textContent = `${level}%`;
+          
+          // Position the water at the bottom
+          water.style.bottom = '0';
+          
+          // Adjust the water-level container height
+          const waterLevel = water.parentElement;
+          waterLevel.style.height = `${level}%`;
+        }
+      }
+
+      // Initialize the application
+      function initializeApp() {
+        // First, try to load data from Firebase
+        tanksRef.once('value').then(snapshot => {
+          let values = { tank1: 40, tank2: 60, tank3: 30, tank4: 75 };
+          
+          if (snapshot.exists()) {
+            // Merge with defaults in case some values are missing
+            values = { ...values, ...snapshot.val() };
+          } else {
+            // Set default values if no data exists
+            tanksRef.set(values);
+          }
+          
+          // Initialize UI with the loaded values
+          updateUI(values);
+          isInitialLoad = false;
+          
+        }).catch(error => {
+          console.error("Error loading data:", error);
+          // Fallback to default values if there's an error
+          updateUI({ tank1: 40, tank2: 60, tank3: 30, tank4: 75 });
+          isInitialLoad = false;
+        });
+      }
+
+      // Update the UI with the given values
+      function updateUI(values) {
+        for (const [tankId, level] of Object.entries(values)) {
+          updateTank(tankId, level);
+        }
+      }
+
+      // Set up real-time updates
+      tanksRef.on('value', snapshot => {
+        if (snapshot.exists() && !isInitialLoad) {
+          const values = snapshot.val();
+          updateUI(values);
+        }
+      });
+
+      // Initialize the application when the DOM is fully loaded
+      document.addEventListener('DOMContentLoaded', () => {
+        initializeApp();
+      });
+    </script>
+  </body>
+</html>

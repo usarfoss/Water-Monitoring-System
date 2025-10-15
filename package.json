@@ -1,0 +1,24 @@
+{
+  "name": "water-monitoring-system",
+  "version": "1.0.0",
+  "description": "Water Monitoring System",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/Water-Monitoring-System.git"
+  },
+  "keywords": [
+    "water",
+    "monitoring",
+    "iot"
+  ],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/Water-Monitoring-System/issues"
+  },
+  "homepage": "https://github.com/yourusername/Water-Monitoring-System#readme"
+}
