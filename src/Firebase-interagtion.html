@@ -43,6 +43,51 @@
             text-align: center;
             font-weight: 800;
         }
+         /* New Footer Styles */
+    footer.site-footer {
+      background: #222;
+      color: #ddd;
+      padding: 24px 0;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    footer.site-footer .social {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    footer.site-footer .social a {
+      color: #fff;
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      margin: 0 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      transition: background .15s ease, transform .15s ease;
+      text-align: center;
+    }
+
+    footer.site-footer .social a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    footer.site-footer .social svg {
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+      fill: currentColor;
+    }
+
+    footer.site-footer .credits {
+      text-align: center;
+      color: #bbb;
+      margin-top: 8px;
+    }
     </style>
 </head>
 
@@ -96,10 +141,55 @@
             </div>
         </div>
         <hr />
-        <p>
-            <center><strong>Made by Vinit Shahdeo</strong></center>
-        </p>
     </div>
+
+    <!-- Footer added -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 social">
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <!-- GitHub SVG -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.89 3.16 9.04 7.55 10.5.55.1.75-.24.75-.53 0-.26-.01-1.12-.02-2.03-3.07.67-3.72-1.48-3.72-1.48-.5-1.28-1.22-1.62-1.22-1.62-.99-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.97 1.66 2.55 1.18 3.17.9.1-.7.38-1.18.69-1.45-2.45-.28-5.02-1.23-5.02-5.48 0-1.21.43-2.2 1.13-2.98-.11-.28-.49-1.42.11-2.96 0 0 .92-.29 3.02 1.13a10.4 10.4 0 012.75-.37c.93 0 1.87.13 2.75.37 2.09-1.42 3.01-1.13 3.01-1.13.6 1.54.22 2.68.11 2.96.7.78 1.13 1.77 1.13 2.98 0 4.26-2.58 5.19-5.04 5.47.39.34.73 1.01.73 2.04 0 1.48-.01 2.67-.01 3.03 0 .29.19.64.76.53A11.26 11.26 0 0023.25 11.75C23.25 5.48 18.27.5 12 .5z" />
+            </svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <!-- LinkedIn SVG -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.38V9h3.42v1.56h.05c.48-.9 1.66-1.85 3.42-1.85 3.66 0 4.34 2.41 4.34 5.54v6.75zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45z" />
+            </svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <!-- Facebook SVG -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M22 12a10 10 0 10-11.5 9.9v-7h-2.1V12h2.1V9.8c0-2.1 1.25-3.2 3.16-3.2.92 0 1.88.16 1.88.16v2.07h-1.06c-1.04 0-1.36.64-1.36 1.3V12h2.32l-.37 2.9h-1.95v7A10 10 0 0022 12z" />
+            </svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <!-- Twitter SVG -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.38 8.59 8.59 0 01-2.71 1.04 4.28 4.28 0 00-7.3 3.9A12.14 12.14 0 013 4.8a4.28 4.28 0 001.33 5.72 4.24 4.24 0 01-1.94-.54v.05a4.28 4.28 0 003.43 4.2 4.3 4.3 0 01-1.93.07 4.28 4.28 0 003.99 2.97A8.6 8.6 0 012 19.54a12.13 12.13 0 006.57 1.92c7.88 0 12.2-6.53 12.2-12.2 0-.19 0-.39-.01-.58A8.7 8.7 0 0022.46 6z" />
+            </svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <!-- Instagram SVG -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.056 1.95.246 2.405.413a4.9 4.9 0 011.74 1.01 4.9 4.9 0 011.01 1.74c.167.456.357 1.236.413 2.405.059 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.246 1.95-.413 2.405a4.9 4.9 0 01-1.01 1.74 4.9 4.9 0 01-1.74 1.01c-.456.167-1.236.357-2.405.413-1.266.059-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.95-.246-2.405-.413a4.9 4.9 0 01-1.74-1.01 4.9 4.9 0 01-1.01-1.74c-.167-.456-.357-1.236-.413-2.405C2.212 15.584 2.2 15.2 2.2 12s.012-3.584.07-4.85c.056-1.17.246-1.95.413-2.405a4.9 4.9 0 011.01-1.74A4.9 4.9 0 015.43 2.683c.456-.167 1.236-.357 2.405-.413C8.416 2.212 8.8 2.2 12 2.2zm0 1.8c-3.154 0-3.526.01-4.768.069-1.03.048-1.588.217-1.957.36-.493.185-.846.407-1.215.775-.369.369-.59.722-.775 1.215-.143.369-.312.927-.36 1.957-.059 1.242-.069 1.614-.069 4.768s.01 3.526.069 4.768c.048 1.03.217 1.588.36 1.957.185.493.407.846.775 1.215.369.369.722.59 1.215.775.369.143.927.312 1.957.36 1.242.059 1.614.069 4.768.069s3.526-.01 4.768-.069c1.03-.048 1.588-.217 1.957-.36.493-.185.846-.407 1.215-.775.369-.369.59-.722.775-1.215.143-.369.312-.927.36-1.957.059-1.242.069-1.614.069-4.768s-.01-3.526-.069-4.768c-.048-1.03-.217-1.588-.36-1.957-.185-.493-.407-.846-.775-1.215-.369-.369-.722-.59-1.215-.775-.369-.143-.927-.312-1.957-.36C15.526 4.01 15.154 4 12 4zM12 7.2a4.8 4.8 0 100 9.6 4.8 4.8 0 000-9.6zm0 1.8a3 3 0 110 6 3 3 0 010-6zm5.1-2.25a1.05 1.05 0 11-2.1 0 1.05 1.05 0 012.1 0z" />
+            </svg>
+          </a>
+        </div>
+        <div class="col-xs-12 credits">
+          <small>Made by Vinit Shahdeo • &copy; <span id="year"></span></small>
+        </div>
+      </div>
+    </div>
+  </footer>
 
     <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
     <script type="text/javascript" src="lib/createWaterBall-jquery.js"></script>
