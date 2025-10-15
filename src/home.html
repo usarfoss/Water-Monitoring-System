@@ -18,6 +18,10 @@
       href="https://fonts.googleapis.com/css?family=Montserrat"
       rel="stylesheet"
     />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
     <title>Water Level Monitoring System - IoT Project</title>
     <style>
       body {
@@ -49,10 +53,30 @@
         text-align: center;
         font-weight: 800;
       }
+
+      .alarm-indicator {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #e74c3c;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        display: none;
+        animation: blink 1s infinite;
+      }
+
+      @keyframes blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0.3; }
+      }
     </style>
   </head>
 
   <body>
+    <div id="alarmIndicator" class="alarm-indicator">
+      <i class="fas fa-exclamation-triangle"></i> CRITICAL WATER LEVEL ALERT!
+    </div>
     <div class="container">
       <center>
         <h1 class="title">Water Monitoring System</h1>
@@ -192,6 +216,44 @@
       setTimeout(function() {
         $(".loading").createWaterBall("updateRange", 80);
       }, 1000);
+
+      // Alarm system
+      function checkAlarmStatus() {
+        const criticalLow = 20;
+        const criticalHigh = 90;
+        
+        if (x < criticalLow || x > criticalHigh ||
+            y < criticalLow || y > criticalHigh ||
+            z < criticalLow || z > criticalHigh ||
+            w < criticalLow || w > criticalHigh) {
+          triggerAlarm();
+        }
+      }
+
+      function triggerAlarm() {
+        document.getElementById('alarmIndicator').style.display = 'block';
+        playAlarmSound();
+      }
+
+      function playAlarmSound() {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.5);
+      }
+
+      // Check alarm status when page loads
+      if (x && y && z && w) {
+        checkAlarmStatus();
+      }
       $(".waterBall1").createWaterBall({
         csv_config: {
           width: $(".waterBall1").width(),

@@ -1,0 +1,24 @@
+{
+  "alarmSettings": {
+    "criticalLowLevel": 200,
+    "criticalHighLevel": 900,
+    "warningLowLevel": 300,
+    "warningHighLevel": 800,
+    "buzzerPin": 2,
+    "alarmDuration": 500,
+    "alarmPattern": {
+      "beeps": 3,
+      "beepDuration": 200,
+      "pauseDuration": 200
+    }
+  },
+  "webAlarmSettings": {
+    "criticalLowPercent": 20,
+    "criticalHighPercent": 90,
+    "warningLowPercent": 30,
+    "warningHighPercent": 80,
+    "audioFrequency": 800,
+    "audioDuration": 0.5,
+    "visualBlinkRate": "1s"
+  }
+}
