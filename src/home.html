@@ -1,210 +1,647 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="author" content="Vinit Shahdeo" />
-    <link
-      href="http://www.jqueryscript.net/css/jquerysctipttop.css"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
-    />
-    <link
-      href="https://fonts.googleapis.com/css?family=Montserrat"
-      rel="stylesheet"
-    />
-    <title>Water Level Monitoring System - IoT Project</title>
-    <style>
-      body {
-        background-color: #fafafa;
-        font-family: "Montserrat", sans-serif;
-      }
+<!DOCTYPE html> 
 
-      .container {
-        margin: 80px auto;
-        max-width: 960px;
-      }
+<html> 
 
-      .demo {
-        padding: 20px;
-        margin: 30px;
-      }
+<head> 
 
-      h1 {
-        text-align: center;
-        color: #fff;
-      }
+<meta charset="utf-8" /> 
 
-      .title {
-        color: grey;
-      }
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /> 
 
-      h2 {
-        padding-top: 200px;
-        text-align: center;
-        font-weight: 800;
-      }
-    </style>
-  </head>
+<meta name="viewport" content="width=device-width, initial-scale=1" /> 
 
-  <body>
-    <div class="container">
-      <center>
-        <h1 class="title">Water Monitoring System</h1>
-        <p>
-          Water Monitoring System is an IOT based Liquid Level Monitoring system
-          that has mechanisms to keep the user alerted in case of liquid
-          overflow or when tank depletes.
-        </p>
-      </center>
-      <div class="row">
-        <div class="col-lg-3">
-          <div
-            class="tank1"
-            style="width: 200px;height:200px; float:left"
-          ></div>
-          <h2>Tank 1</h2>
-        </div>
-        <div class="col-lg-3">
-          <div
-            class="tank2"
-            style="width: 200px;height:200px; float:left"
-          ></div>
-          <h2>Tank 2</h2>
-        </div>
-        <div class="col-lg-3">
-          <div
-            class="tank3"
-            style="width: 200px;height:200px; float:left"
-          ></div>
-          <h2>Tank 3</h2>
-        </div>
-        <div class="col-lg-3">
-          <div
-            class="tank4"
-            style="width: 200px;height:200px; float:left"
-          ></div>
-          <h2>Tank 4</h2>
-        </div>
-      </div>
-    </div>
+<meta name="author" content="Vinit Shahdeo" /> 
 
-    <div class="container">
-      <div class="row">
-        <div
-          class="col-lg-4"
-          style="background-color: #fe5e21;min-height: 100px;min-width: 100px; "
-        >
-          <h1>Danger Zone</h1>
-        </div>
-        <div
-          class="col-lg-4"
-          style="background-color: #ffb30c;min-width: 100px;min-height: 100px"
-        >
-          <h1>Warning Zone</h1>
-        </div>
-        <div
-          class="col-lg-4"
-          style="background-color: #2ed351;min-width: 100px;min-height: 100px"
-        >
-          <h1>Safe Zone</h1>
-        </div>
-      </div>
-      <hr />
-      <p>
-        <center><strong>Made by Vinit Shahdeo</strong></center>
-      </p>
-    </div>
+<link 
 
-    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
-    <script type="text/javascript" src="lib/createWaterBall-jquery.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-    <script>
-      //var x=30;
-      //alert("vini");
-      //var qs = window.GetQueryString(query);
+href="http://www.jqueryscript.net/css/jquerysctipttop.css" 
 
-      //var x = window.getParameterByName('foo');
+rel="stylesheet" 
 
-      /* function getParameterByName(name) {
-     
-        var match = RegExp('[?]' + foo + '=')
-                        .exec(window.location.search);
-     
-        return match ?
-            decodeURIComponent(match[1].replace(/+/g, ' '))
-            : null;
-     
-    }*/
+type="text/css" 
 
-      function getQueryStringValue(key) {
-        return decodeURIComponent(
-          window.location.search.replace(
-            new RegExp(
-              "^(?:.*[&\\?]" +
-                encodeURIComponent(key).replace(/[\.\+\*]/g, "\\$&") +
-                "(?:\\=([^&]*))?)?.*$",
-              "i"
-            ),
-            "$1"
-          )
-        );
-      }
-      var x = getQueryStringValue("tank1");
-      var y = getQueryStringValue("tank2");
-      var z = getQueryStringValue("tank3");
-      var w = getQueryStringValue("tank4");
-      $(".tank1").createWaterBall({
-        targetRange: x
-      });
-      $(".tank2").createWaterBall({
-        targetRange: y
-      });
-      $(".tank3").createWaterBall({
-        targetRange: z
-      });
-      $(".tank4").createWaterBall({
-        targetRange: w
-      });
+/> 
 
-      var loadingEle = $(".loading");
-      var loading_width = loadingEle.width(),
-        loading_height = loadingEle.height();
-      $(".loading").createWaterBall({
-        cvs_config: {
-          width: loading_width,
-          height: loading_height
-        },
-        wave_config: {
-          waveWidth: 0.02,
-          waveHeight: 5
-        },
-        data_range: [30, 70, 100],
-        isLoading: true,
-        nowRange: 70,
-        targetRange: 70
-      });
-      setTimeout(function() {
-        $(".loading").createWaterBall("updateRange", 80);
-      }, 1000);
-      $(".waterBall1").createWaterBall({
-        csv_config: {
-          width: $(".waterBall1").width(),
-          height: $(".waterBall1").height()
-        },
-        wave_config: {
-          waveWidth: 0.02,
-          waveHeight: 5
-        },
-        data_range: [40, 50, 100],
-        targetRange: 45
-      });
-    </script>
-    <!-- @author: Vinit Shahdeo -->
-  </body>
-</html>
+<link 
+
+rel="stylesheet" 
+
+href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" 
+
+/> 
+
+<link 
+
+href="https://fonts.googleapis.com/css?family=Montserrat" 
+
+rel="stylesheet" 
+
+/> 
+
+<link 
+
+rel="stylesheet" 
+
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" 
+
+/> 
+
+<title>Water Level Monitoring System - IoT Project</title> 
+
+<style> 
+
+body { 
+
+background-color: #fafafa; 
+
+font-family: "Montserrat", sans-serif; 
+
+} 
+
+ 
+
+.container { 
+
+margin: 80px auto; 
+
+max-width: 960px; 
+
+} 
+
+ 
+
+.demo { 
+
+padding: 20px; 
+
+margin: 30px; 
+
+} 
+
+ 
+
+h1 { 
+
+text-align: center; 
+
+color: #fff; 
+
+} 
+
+ 
+
+.title { 
+
+color: grey; 
+
+} 
+
+ 
+
+h2 { 
+
+padding-top: 200px; 
+
+text-align: center; 
+
+font-weight: 800; 
+
+} 
+
+ 
+
+.footer { 
+
+background-color: #333; 
+
+color: #fff; 
+
+padding: 40px 0 20px; 
+
+margin-top: 60px; 
+
+} 
+
+ 
+
+.footer h4 { 
+
+color: #fff; 
+
+font-size: 18px; 
+
+margin-bottom: 20px; 
+
+font-weight: 600; 
+
+} 
+
+ 
+
+.footer-links { 
+
+list-style: none; 
+
+padding: 0; 
+
+} 
+
+ 
+
+.footer-links li { 
+
+margin-bottom: 10px; 
+
+} 
+
+ 
+
+.footer-links a { 
+
+color: #ccc; 
+
+text-decoration: none; 
+
+transition: color 0.3s ease; 
+
+} 
+
+ 
+
+.footer-links a:hover { 
+
+color: #fff; 
+
+} 
+
+ 
+
+.social-icons { 
+
+margin-top: 20px; 
+
+} 
+
+ 
+
+.social-icons a { 
+
+display: inline-block; 
+
+width: 40px; 
+
+height: 40px; 
+
+background-color: #555; 
+
+color: #fff; 
+
+text-align: center; 
+
+line-height: 40px; 
+
+border-radius: 50%; 
+
+margin-right: 10px; 
+
+transition: all 0.3s ease; 
+
+text-decoration: none; 
+
+} 
+
+ 
+
+.social-icons a:hover { 
+
+background-color: #2ed351; 
+
+transform: translateY(-3px); 
+
+} 
+
+ 
+
+.footer-bottom { 
+
+border-top: 1px solid #555; 
+
+margin-top: 30px; 
+
+padding-top: 20px; 
+
+text-align: center; 
+
+color: #ccc; 
+
+font-size: 14px; 
+
+} 
+
+</style> 
+
+</head> 
+
+ 
+
+<body> 
+
+<div class="container"> 
+
+<center> 
+
+<h1 class="title">Water Monitoring System</h1> 
+
+<p> 
+
+Water Monitoring System is an IOT based Liquid Level Monitoring system 
+
+that has mechanisms to keep the user alerted in case of liquid 
+
+overflow or when tank depletes. 
+
+</p> 
+
+</center> 
+
+<div class="row" style="margin-top: 40px;"> 
+
+<div class="col-lg-3"> 
+
+<div 
+
+class="tank1" 
+
+style="width: 200px;height:200px; float:left" 
+
+></div> 
+
+<h2>Tank 1</h2> 
+
+</div> 
+
+<div class="col-lg-3"> 
+
+<div 
+
+class="tank2" 
+
+style="width: 200px;height:200px; float:left" 
+
+></div> 
+
+<h2>Tank 2</h2> 
+
+</div> 
+
+<div class="col-lg-3"> 
+
+<div 
+
+class="tank3" 
+
+style="width: 200px;height:200px; float:left" 
+
+></div> 
+
+<h2>Tank 3</h2> 
+
+</div> 
+
+<div class="col-lg-3"> 
+
+<div 
+
+class="tank4" 
+
+style="width: 200px;height:200px; float:left" 
+
+></div> 
+
+<h2>Tank 4</h2> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+ 
+
+<div class="container"> 
+
+<div class="row"> 
+
+<div 
+
+class="col-lg-4" 
+
+style="background-color: #fe5e21;min-height: 100px;min-width: 100px; " 
+
+> 
+
+<h1>Danger Zone</h1> 
+
+</div> 
+
+<div 
+
+class="col-lg-4" 
+
+style="background-color: #ffb30c;min-width: 100px;min-height: 100px" 
+
+> 
+
+<h1>Warning Zone</h1> 
+
+</div> 
+
+<div 
+
+class="col-lg-4" 
+
+style="background-color: #2ed351;min-width: 100px;min-height: 100px" 
+
+> 
+
+<h1>Safe Zone</h1> 
+
+</div> 
+
+</div> 
+
+<hr /> 
+
+<p> 
+
+<center><strong>Made by Vinit Shahdeo</strong></center> 
+
+</p> 
+
+</div> 
+
+ 
+
+<!-- Footer Section --> 
+
+<footer class="footer"> 
+
+<div class="container"> 
+
+<div class="row"> 
+
+<div class="col-md-4 col-sm-6"> 
+
+<h4>About Project</h4> 
+
+<p style="color: #ccc; line-height: 1.6;"> 
+
+An IoT-based water level monitoring system designed to prevent 
+
+overflow and alert users when tanks are depleted. 
+
+</p> 
+
+</div> 
+
+<div class="col-md-4 col-sm-6"> 
+
+<h4>Quick Links</h4> 
+
+<ul class="footer-links"> 
+
+<li><a href="home.html">Home</a></li> 
+
+<li><a href="admin-login.html">Admin Dashboard</a></li> 
+
+<li><a href="#">About</a></li> 
+
+<li><a href="#">Documentation</a></li> 
+
+<li><a href="#">Contact</a></li> 
+
+</ul> 
+
+</div> 
+
+<div class="col-md-4 col-sm-12"> 
+
+<h4>Connect With Us</h4> 
+
+<div class="social-icons"> 
+
+<a href="#" title="Facebook"> 
+
+<i class="fa fa-facebook"></i> 
+
+</a> 
+
+<a href="#" title="Twitter"> 
+
+<i class="fa fa-twitter"></i> 
+
+</a> 
+
+<a href="#" title="LinkedIn"> 
+
+<i class="fa fa-linkedin"></i> 
+
+</a> 
+
+<a href="#" title="GitHub"> 
+
+<i class="fa fa-github"></i> 
+
+</a> 
+
+<a href="#" title="Instagram"> 
+
+<i class="fa fa-instagram"></i> 
+
+</a> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+<div class="footer-bottom"> 
+
+<p>&copy; 2025 Water Monitoring System. All rights reserved.</p> 
+
+</div> 
+
+</div> 
+
+</footer> 
+
+ 
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script> 
+
+<script type="text/javascript" src="lib/createWaterBall-jquery.js"></script> 
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script> 
+
+<script> 
+
+//var x=30; 
+
+//alert("vini"); 
+
+//var qs = window.GetQueryString(query); 
+
+ 
+
+//var x = window.getParameterByName('foo'); 
+
+ 
+
+/* function getParameterByName(name) { 
+
+var match = RegExp('[?]' + foo + '=') 
+
+.exec(window.location.search); 
+
+return match ? 
+
+decodeURIComponent(match[1].replace(/+/g, ' ')) 
+
+: null; 
+
+}*/ 
+
+ 
+
+function getQueryStringValue(key) { 
+
+return decodeURIComponent( 
+
+window.location.search.replace( 
+
+new RegExp( 
+
+"^(?:.*[&\\?]" + 
+
+encodeURIComponent(key).replace(/[\.\+\*]/g, "\\$&") + 
+
+"(?:\\=([^&]*))?)?.*$", 
+
+"i" 
+
+), 
+
+"$1" 
+
+) 
+
+); 
+
+} 
+
+var x = getQueryStringValue("tank1"); 
+
+var y = getQueryStringValue("tank2"); 
+
+var z = getQueryStringValue("tank3"); 
+
+var w = getQueryStringValue("tank4"); 
+
+$(".tank1").createWaterBall({ 
+
+targetRange: x 
+
+}); 
+
+$(".tank2").createWaterBall({ 
+
+targetRange: y 
+
+}); 
+
+$(".tank3").createWaterBall({ 
+
+targetRange: z 
+
+}); 
+
+$(".tank4").createWaterBall({ 
+
+targetRange: w 
+
+}); 
+
+ 
+
+var loadingEle = $(".loading"); 
+
+var loading_width = loadingEle.width(), 
+
+loading_height = loadingEle.height(); 
+
+$(".loading").createWaterBall({ 
+
+cvs_config: { 
+
+width: loading_width, 
+
+height: loading_height 
+
+}, 
+
+wave_config: { 
+
+waveWidth: 0.02, 
+
+waveHeight: 5 
+
+}, 
+
+data_range: [30, 70, 100], 
+
+isLoading: true, 
+
+nowRange: 70, 
+
+targetRange: 70 
+
+}); 
+
+setTimeout(function() { 
+
+$(".loading").createWaterBall("updateRange", 80); 
+
+}, 1000); 
+
+$(".waterBall1").createWaterBall({ 
+
+csv_config: { 
+
+width: $(".waterBall1").width(), 
+
+height: $(".waterBall1").height() 
+
+}, 
+
+wave_config: { 
+
+waveWidth: 0.02, 
+
+waveHeight: 5 
+
+}, 
+
+data_range: [40, 50, 100], 
+
+targetRange: 45 
+
+}); 
+
+</script> 
+
+<!-- @author: Vinit Shahdeo --> 
+
+</body> 
+
+</html> 
