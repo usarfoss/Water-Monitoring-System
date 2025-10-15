@@ -40,6 +40,11 @@
         color: #fff;
       }
 
+      /* You can adjust the h1 inside page-header if needed */
+      .page-header h1 {
+        margin-top: 20px;
+      }
+
       .title {
         color: grey;
       }
@@ -54,14 +59,15 @@
 
   <body>
     <div class="container">
-      <center>
+      <div class="page-header text-center">
         <h1 class="title">Water Monitoring System</h1>
         <p>
           Water Monitoring System is an IOT based Liquid Level Monitoring system
           that has mechanisms to keep the user alerted in case of liquid
           overflow or when tank depletes.
         </p>
-      </center>
+      </div>
+
       <div class="row">
         <div class="col-lg-3">
           <div
@@ -125,23 +131,6 @@
     <script type="text/javascript" src="lib/createWaterBall-jquery.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script>
-      //var x=30;
-      //alert("vini");
-      //var qs = window.GetQueryString(query);
-
-      //var x = window.getParameterByName('foo');
-
-      /* function getParameterByName(name) {
-     
-        var match = RegExp('[?]' + foo + '=')
-                        .exec(window.location.search);
-     
-        return match ?
-            decodeURIComponent(match[1].replace(/+/g, ' '))
-            : null;
-     
-    }*/
-
       function getQueryStringValue(key) {
         return decodeURIComponent(
           window.location.search.replace(
@@ -205,6 +194,5 @@
         targetRange: 45
       });
     </script>
-    <!-- @author: Vinit Shahdeo -->
   </body>
 </html>
