@@ -49,6 +49,177 @@
         text-align: center;
         font-weight: 800;
       }
+
+      /* Clean White Theme Professional Footer */
+      .site-footer {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        color: #2c3e50;
+        padding: 40px 0 25px;
+        margin-top: 60px;
+        position: relative;
+        border-top: 1px solid #e9ecef;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .footer-content {
+        text-align: center;
+      }
+
+      .footer-brand {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #2c3e50;
+        letter-spacing: 0.5px;
+      }
+
+      .footer-brand::first-letter {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .footer-tagline {
+        font-size: 14px;
+        color: #6c757d;
+        margin-bottom: 15px;
+        font-weight: 400;
+      }
+
+      .footer-divider {
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        margin: 20px auto;
+        border-radius: 2px;
+      }
+
+      .footer-social {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin: 25px 0;
+        flex-wrap: wrap;
+      }
+
+      .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        border: 2px solid #e9ecef;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .social-link:hover {
+        background: #667eea;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        border-color: #667eea;
+      }
+
+      .social-icon {
+        width: 20px;
+        height: 20px;
+        filter: none;
+        transition: all 0.3s ease;
+      }
+
+      .social-link:hover .social-icon {
+        filter: brightness(0) invert(1);
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: #6c757d;
+        text-decoration: none;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-weight: 500;
+      }
+
+      .footer-links a:hover {
+        color: #667eea;
+        background: rgba(102, 126, 234, 0.1);
+      }
+
+      .footer-copyright {
+        margin-top: 25px;
+        color: #adb5bd;
+        font-size: 12px;
+        font-weight: 400;
+        border-top: 1px solid #e9ecef;
+        padding-top: 20px;
+      }
+
+      .footer-copyright p {
+        margin: 0;
+      }
+
+      /* Additional separator line */
+      .footer-separator {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, #e9ecef 50%, transparent 100%);
+        margin: 15px 0;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .site-footer {
+          padding: 30px 0 20px;
+          margin-top: 40px;
+        }
+
+        .footer-social {
+          gap: 12px;
+        }
+
+        .social-link {
+          width: 40px;
+          height: 40px;
+        }
+
+        .social-icon {
+          width: 18px;
+          height: 18px;
+        }
+
+        .footer-brand {
+          font-size: 20px;
+        }
+
+        .footer-links {
+          gap: 15px;
+        }
+
+        .footer-links a {
+          font-size: 12px;
+          padding: 6px 10px;
+        }
+      }
     </style>
   </head>
 
@@ -206,5 +377,45 @@
       });
     </script>
     <!-- @author: Vinit Shahdeo -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <strong>Water Monitoring System</strong>
+          </div>
+          <div class="footer-tagline">
+            IoT-Based Liquid Level Monitoring Solution
+          </div>
+          <div class="footer-divider"></div>
+          <nav class="footer-social" aria-label="Social media">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link">
+              <img src="../assets/facebook.png" alt="Facebook" class="social-icon">
+            </a>
+            <a href="https://twitter.com/vinit_shahdeo" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="social-link">
+              <img src="../assets/twitter.png" alt="Twitter" class="social-icon">
+            </a>
+            <a href="https://www.linkedin.com/in/vinit-shahdeo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
+              <img src="../assets/linkedin.png" alt="LinkedIn" class="social-icon">
+            </a>
+            <a href="https://github.com/Manishopt/Water-Monitoring-System" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.73.5.76 5.47.76 11.74c0 4.96 3.22 9.16 7.69 10.64.56.1.76-.24.76-.53 0-.26-.01-1-.02-1.95-3.13.68-3.79-1.51-3.79-1.51-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .17 1.57-.75 1.57-.75.97-1.66 2.55-1.18 3.17-.9.1-.7.39-1.18.71-1.45-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.45.11-3.02 0 0 .95-.3 3.12 1.16a10.78 10.78 0 0 1 2.84-.38c.96 0 1.93.13 2.84.38 2.17-1.46 3.12-1.16 3.12-1.16.61 1.57.23 2.73.11 3.02.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.27-5.13 5.55.4.34.76 1.02.76 2.06 0 1.49-.01 2.69-.01 3.06 0 .29.2.64.77.53 4.47-1.48 7.69-5.68 7.69-10.64C23.24 5.47 18.27.5 12 .5z"/>
+              </svg>
+            </a>
+          </nav>
+          <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#documentation">Documentation</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="footer-separator"></div>
+          <div class="footer-copyright">
+            <p>&copy; 2025 Water Monitoring System. Made by <strong>Vinit Shahdeo</strong></p>
+          </div>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
