@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Water Levels</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
+  <style>
+    body {
+      background-color: #fafafa;
+      font-family: "Montserrat", sans-serif;
+    }
+    .container {
+      margin: 60px auto;
+      max-width: 960px;
+    }
+    h1.title {
+      text-align: center;
+      color: grey;
+    }
+    h2 {
+      text-align: center;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+    .tank {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+    }
+    .zone {
+      color: white;
+      text-align: center;
+      min-height: 100px;
+      padding-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Admin Dashboard - Water Monitoring</h1>
+    <div class="row">
+      <div class="col-lg-3">
+        <div class="tank tank1"></div>
+        <h2>Tank 1</h2>
+      </div>
+      <div class="col-lg-3">
+        <div class="tank tank2"></div>
+        <h2>Tank 2</h2>
+      </div>
+      <div class="col-lg-3">
+        <div class="tank tank3"></div>
+        <h2>Tank 3</h2>
+      </div>
+      <div class="col-lg-3">
+        <div class="tank tank4"></div>
+        <h2>Tank 4</h2>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:30px;">
+      <div class="col-lg-4 zone" style="background-color:#fe5e21;">Danger Zone</div>
+      <div class="col-lg-4 zone" style="background-color:#ffb30c;">Warning Zone</div>
+      <div class="col-lg-4 zone" style="background-color:#2ed351;">Safe Zone</div>
+    </div>
+    <hr>
+    <p style="text-align:center;"><strong>Made by Vinit Shahdeo</strong></p>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script type="text/javascript" src="lib/createWaterBall-jquery.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/4.3.0/firebase.js"></script>
+  <script>
+    // 🔐 Authentication check
+    if(localStorage.getItem("isAuthenticated") !== "true"){
+      alert("Access denied! Please login first.");
+      window.location.href = "login.html";
+    }
+
+    // Firebase config (from your file)
+    var config = {
+      apiKey: "AIzaSyCpr964V-n-y0PDZgfurtDPzuwZc040LJ8",
+      authDomain: "experiment-1-98c23.firebaseapp.com",
+      databaseURL: "https://experiment-1-98c23.firebaseio.com",
+      projectId: "experiment-1-98c23",
+      storageBucket: "experiment-1-98c23.appspot.com",
+      messagingSenderId: "358789021543",
+      appId: "1:358789021543:web:abc7e4a90e9628278d79c2"
+    };
+    firebase.initializeApp(config);
+
+    // Function to update a tank water level
+    function updateTank(selector, dbNode){
+      firebase.database().ref(dbNode).on('value', function(snapshot){
+        var level = snapshot.val();
+        $(selector).createWaterBall({ targetRange: level });
+      });
+    }
+
+    // Connect tanks to Firebase
+    updateTank(".tank1", "WaterLevel1");
+    updateTank(".tank2", "WaterLevel2");
+    updateTank(".tank3", "WaterLevel3");
+    updateTank(".tank4", "WaterLevel4");
+  </script>
+</body>
+</html>
